@@ -1,25 +1,56 @@
 # icogne
 
-> RAG com recibo: cada resposta mostra de onde veio, de qual versão e com que grau de certeza.
+<p align="center">
+  <img src="docs/assets/icogne-logo.png" alt="Logo do icogne" width="764">
+</p>
 
-[Read in English](README.md)
+> RAG with a receipt: every answer shows where it came from, which version, and how certain it is.
+
+[Leia em português (Brasil)](README.pt-BR.md)
+
 
 ## Status
 
-O projeto está no bootstrap (Marco 0, passo 0.1). O roteiro de implementação será entregue incrementalmente, sempre com verificação verde, commit e push a cada passo.
+A implementação determinística local está disponível na versão 0.1.0.
+Ela é adequada para testes básicos em CPU e desenvolvimento; adaptadores
+opcionais de modelos e serviços vetoriais não são necessários.
 
 ## Tese
 
-O icogne é um sistema RAG auto-hospedável construído sobre um *evidence ledger* (registro de evidências) versionado e imutável. Os índices de busca são derivados e reconstruíveis; as respostas terão evidências verificáveis e metadados de versão. O repositório não afirma que nenhuma capacidade isolada seja inédita: a contribuição pretendida é a integração delas sobre o mesmo registro versionado, medida por ablações reproduzíveis.
+icogne é um sistema RAG auto-hospedável construído em torno de um
+registro de evidências versionado e imutável. Os índices de busca são
+derivados e podem ser reconstruídos; as respostas terão evidências
+verificáveis e metadados de versão. Este repositório não afirma que
+qualquer funcionalidade individual seja inédita: a contribuição
+pretendida é a integração dessas funcionalidades sobre o mesmo registro
+versionado, avaliada por meio de ablações reproduzíveis.
 
-## Não objetivos iniciais
+## Fora do escopo da versão inicial
 
-O icogne não é um framework genérico de RAG, uma plataforma SaaS multi-tenant, um projeto de treinamento de modelos nem substitui garantias formais. A primeira versão terá um ledger SQLite em um único nó e um visualizador estático de recibos, não uma interface web completa.
+icogne não é um framework RAG genérico, uma plataforma SaaS
+multi-tenant, um projeto de treinamento de modelos ou um substituto para
+garantias formais. A primeira versão tem como objetivo um registro
+SQLite de nó único e um visualizador estático de comprovantes, em vez de
+uma interface web completa.
 
 ## Desenvolvimento
 
-O roteiro, as decisões de arquitetura, o modelo de segurança e as orientações operacionais ficam em `docs/`. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para as regras de contribuição e [SECURITY.md](SECURITY.md) para reportar vulnerabilidades.
+O roteiro, as decisões de arquitetura, o modelo de segurança e as
+orientações operacionais estão disponíveis no diretório `docs/`.
+Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para conhecer as regras de
+contribuição e [SECURITY.md](SECURITY.md) para reportar
+vulnerabilidades.
+
+## Documentação
+
+-   [Índice da documentação em português](docs/README.md)
+-   [Integração com um provedor de IA ou agente](docs/integration.md)
+-   [Técnicas de RAG utilizadas pelo icogne](docs/rag-techniques.md)
+-   [Arquitetura](docs/architecture.md)
+-   [Segurança](docs/security.md)
+-   [Operações](docs/operations.md)
+-   [Avaliação](docs/evaluation.md)
 
 ## Licença
 
-Apache License 2.0. Consulte [LICENSE](LICENSE).
+Licença Apache 2.0. Consulte [LICENSE](LICENSE).
