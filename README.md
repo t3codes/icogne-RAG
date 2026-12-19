@@ -1,5 +1,9 @@
 # icogne
 
+<p align="center">
+  <img src="docs/assets/icogne-logo.png" alt="Logo do icogne" width="764">
+</p>
+
 > RAG with a receipt: every answer shows where it came from, which version, and how certain it is.
 
 [Leia em português (Brasil)](README.pt-BR.md)
@@ -19,6 +23,16 @@ icogne is not a generic RAG framework, a SaaS multi-tenant platform, a model-tra
 ## Development
 
 The roadmap, architecture decisions, security model, and operational guidance live under `docs/`. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution rules and [SECURITY.md](SECURITY.md) for vulnerability reporting.
+
+## Documentation
+
+- [Documentation index in Portuguese](docs/README.md)
+- [Integration with an AI provider or agent](docs/integration.md)
+- [RAG techniques used by icogne](docs/rag-techniques.md)
+- [Architecture](docs/architecture.md)
+- [Security](docs/security.md)
+- [Operations](docs/operations.md)
+- [Evaluation](docs/evaluation.md)
 
 ## License
 
