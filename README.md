@@ -6,7 +6,7 @@
 
 ## Status
 
-The project is in bootstrap (Milestone 0, step 0.1). The implementation roadmap is documented in the supplied design analysis and will be delivered incrementally with a green check, a commit, and a push for each step.
+The local deterministic implementation is available in version 0.1.0. It is suitable for CPU smoke tests and development; optional model and vector-service adapters are not required.
 
 ## Thesis
 

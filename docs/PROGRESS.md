@@ -1,24 +1,17 @@
 # Project progress
 
-This file records delivered roadmap steps and measured checks. A step is complete only after its acceptance criterion passes and its commit is pushed.
+The repository now contains a CPU-only, deterministic local implementation.
 
-## Current status
+- [x] Bootstrap governance, Apache-2.0 license, ignore rules, bilingual README
+- [x] Tooling: pyproject, Makefile, Ruff, mypy, pytest, pre-commit, CI, Docker files
+- [x] SQLite WAL evidence ledger with immutable versions and content-addressed chunks
+- [x] Text/Markdown parser, sanitization, quarantine flags, configurable chunking
+- [x] Deterministic hybrid lexical retrieval with temporal and fail-closed role filters
+- [x] Fake structured generation, literal citation validation, receipts and verification
+- [x] CLI demo, ingest, query, verify, gaps and bench commands
+- [x] Optional FastAPI adapter for health, ingest, query and receipts
+- [x] Contract tests for idempotency, temporal versions, RBAC, citations and guardrails
+- [ ] Optional Qdrant/Redis integrations
+- [ ] Golden-set benchmark and calibrated quality metrics
 
-- **Milestone:** 0 — preparation
-- **Current step:** 0.1 — repository and governance
-- **Last completed step:** none before bootstrap
-- **Next step:** 0.2 — related work and thesis ADR
-
-## Step 0.1 — repository and governance
-
-- [x] Apache License 2.0
-- [x] `.gitignore` covering environment files, local data, and models
-- [x] English and Brazilian Portuguese provisional READMEs
-- [x] Security policy
-- [x] Contribution guide
-- [x] Issue and pull request templates
-- [ ] Remote push (completed by the commit that introduces this file)
-
-## Notes
-
-No implementation or benchmark metric is claimed by this bootstrap step. The project is intentionally not yet production-ready; subsequent steps must add tooling, tests, and the evidence ledger before functional claims are made.
+`make check` is the acceptance gate. No quality metric is reported until a golden set is supplied.
