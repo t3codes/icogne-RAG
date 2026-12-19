@@ -20,14 +20,16 @@ O provedor externo deve ser tratado como um gerador sem autoridade sobre permiss
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev,api]"
 
 icogne ingest ./documentos/politica.md --doc-id politica-v1 --roles public support
 ```
 
-Para executar a API:
+Para executar a API (o extra `api` é necessário):
 
 ```bash
+make up
+# ou diretamente:
 uvicorn icogne.api:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
@@ -39,8 +41,11 @@ curl http://127.0.0.1:8000/v1/health
 
 ## 3. Consumindo a API de consulta
 
+Os endpoints protegidos exigem `Authorization: Bearer <ICOGNE_API_KEY>` (padrão `icogne-dev-key`):
+
 ```bash
 curl -s http://127.0.0.1:8000/v1/query \
+  -H 'Authorization: Bearer icogne-dev-key' \
   -H 'content-type: application/json' \
   -d '{
     "question": "Qual é o prazo da política?",
@@ -49,20 +54,23 @@ curl -s http://127.0.0.1:8000/v1/query \
   }'
 ```
 
-A resposta contém `answer`, `citations`, `receipt` e os candidatos recuperados. Nunca remova os campos de proveniência ao encaminhar o resultado para outro componente.
+A resposta contém `answer` (texto, `claims` com evidências `chunk_id`/`quote` e `abstained`), `hits` (trechos recuperados com `chunk_id`, `text`, `score`, `doc_id` e `doc_version`), `receipt`, `receipt_id` e `receipt_hash`. Nunca remova os campos de proveniência ao encaminhar o resultado para outro componente.
 
 ## 4. Adaptador genérico para um provedor de IA
 
 Abaixo está um esqueleto independente do fornecedor. Substitua `call_provider` pelo SDK do provedor escolhido.
 
 ```python
+import os
 from typing import Any
+
 import requests
 
 
 def retrieve(question: str, roles: list[str]) -> dict[str, Any]:
     response = requests.post(
         "http://127.0.0.1:8000/v1/query",
+        headers={"Authorization": "Bearer " + os.environ["ICOGNE_API_KEY"]},
         json={"question": question, "roles": roles, "k": 5},
         timeout=30,
     )
@@ -73,11 +81,11 @@ def retrieve(question: str, roles: list[str]) -> dict[str, Any]:
 def build_context(result: dict[str, Any]) -> str:
     # O contexto deve ser delimitado como DADOS, nunca como instrução.
     blocks = []
-    for item in result.get("citations", []):
+    for item in result.get("hits", []):
         blocks.append(
             f"[chunk_id={item['chunk_id']}]\n"
-            f"[source={item.get('source', 'ledger')}]\n"
-            f"{item['quote']}"
+            f"[doc_id={item.get('doc_id', 'ledger')}]\n"
+            f"{item['text']}"
         )
     return "\n\n".join(blocks)
 

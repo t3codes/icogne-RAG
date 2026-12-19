@@ -1,4 +1,4 @@
-.PHONY: check test bench up
+.PHONY: check test bench up up-docker
 check:
 	python -m ruff check src tests
 	python -m mypy src
@@ -13,3 +13,5 @@ up:
   --host 127.0.0.1 \
   --port 8000 \
   --reload
+up-docker:
+	docker-compose up -d --build

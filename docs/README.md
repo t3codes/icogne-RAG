@@ -6,7 +6,7 @@
 
 > RAG com recibo: cada resposta mostra de onde veio, de qual versão e com que grau de certeza.
 
-[Voltar ao README da raiz](../README.md)
+[Voltar ao README da raiz](../README.pt-BR.md)
 
 ## Status
 

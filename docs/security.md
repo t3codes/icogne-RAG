@@ -19,7 +19,7 @@ O icogne adota um modelo de **negação por padrão** (deny-by-default) e trata 
 
 - Caracteres Unicode invisíveis são removidos durante o parse.
 - Padrões de instrução suspeita (ex.: `ignore previous`, `system prompt`, `developer message`, `jailbreak`) são detectados e sinalizados.
-- Documentos sinalizados podem ser colocados em quarentena conforme a política configurada.
+- Documentos sinalizados são colocados em quarentena na ingestão via CLI.
 
 ### Contexto como dados
 
@@ -34,7 +34,8 @@ O icogne adota um modelo de **negação por padrão** (deny-by-default) e trata 
 
 ### API opcional
 
-- Implantações opcionais da API precisam de autenticação e TLS fornecidos pelo ambiente de implantação; o icogne não impõe camada de rede por conta própria.
+- Os endpoints `/v1/ingest`, `/v1/query` e `/v1/receipts/{id}` exigem `Authorization: Bearer <ICOGNE_API_KEY>`; `/v1/health` é público.
+- A API precisa de TLS fornecido pelo ambiente de implantação; o icogne não impõe camada de rede por conta própria.
 
 ## Verificação de recibos
 

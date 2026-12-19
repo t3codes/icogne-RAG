@@ -11,7 +11,7 @@ O icogne contém **testes de contrato**, não métricas de qualidade fabricadas.
 - risco de abstenção
 - taxa de erro de cache
 
-O comando `make bench` intencionalmente se recusa a imprimir números até que esse dado exista, evitando relatórios fabricados.
+O comando `make bench` (ou `icogne bench --questions arquivo.json`) executa um benchmark operacional simples: mede tempo, número de hits, abstenção e verificação dos recibos. Ele não calcula métricas de qualidade como `recall@k` ou `MRR` sem um golden set, evitando relatórios fabricados.
 
 ## Como avaliar
 

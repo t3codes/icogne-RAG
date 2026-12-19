@@ -1,6 +1,6 @@
 # Contribuindo com o icogne
 
-Obrigado por contribuir. A documentação técnica e o código-fonte usam português do Brasil; o projeto também mantém um README em inglês.
+Obrigado por contribuir. A documentação técnica e o código-fonte usam português do Brasil.
 
 ## Antes de abrir uma alteração
 

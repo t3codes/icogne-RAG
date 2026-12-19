@@ -21,20 +21,22 @@ make check
 docker-compose up --build
 ```
 
-A API fica exposta na porta `8000`. O ledger é persistido no volume `./data`.
+A API fica exposta na porta `8000` e usa o PostgreSQL definido no `docker-compose.yml` (serviço `postgres`). Sem `ICOGNE_DATABASE_URL`, o ledger SQLite é persistido no volume `./data`.
 
 ## Banco de dados
 
-- O ledger é um arquivo SQLite em modo WAL (`data/ledger.db` por padrão).
+- Por padrão, o ledger é um arquivo SQLite em modo WAL (`data/ledger.db`).
 - Mantenha `data/` em armazenamento persistente.
 - Faça backup do arquivo SQLite respeitando os arquivos WAL (`-shm`, `-wal`).
 - O caminho do ledger pode ser alterado pela variável `ICOGNE_LEDGER_PATH`.
+- Opcionalmente, defina `ICOGNE_DATABASE_URL` (ex.: `postgresql://icogne:icogne@postgres:5432/icogne`) e instale o extra `database` para usar PostgreSQL. O `docker-compose.yml` sobe PostgreSQL e a API já apontando para ele.
 
 ## Variáveis de ambiente
 
 | Variável | Padrão | Descrição |
 |---|---|---|
 | `ICOGNE_LEDGER_PATH` | `data/ledger.db` | Caminho do banco SQLite |
+| `ICOGNE_DATABASE_URL` | vazio | URL do PostgreSQL opcional; quando vazio, usa SQLite |
 | `ICOGNE_CHUNK_SIZE` | `500` | Tamanho dos chunks |
 | `ICOGNE_CHUNK_OVERLAP` | `50` | Sobreposição entre chunks |
 | `ICOGNE_MIN_SCORE` | `0.05` | Pontuação mínima para recuperação |

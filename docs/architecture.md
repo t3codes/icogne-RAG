@@ -2,13 +2,13 @@
 
 ## Visão geral
 
-O icogne é um sistema RAG local e determinístico construído sobre um **ledger de evidências versionado e imutável** em SQLite (modo WAL). A fonte de verdade é o banco de dados local; os índices de busca e caches são vistas derivadas, reconstruíveis a qualquer momento a partir do ledger sem perda de proveniência.
+O icogne é um sistema RAG local e determinístico construído sobre um **ledger de evidências versionado e imutável** em SQLite (modo WAL) por padrão, com PostgreSQL opcional via `ICOGNE_DATABASE_URL`. A fonte de verdade é o banco de dados; os índices de busca e caches são vistas derivadas, reconstruíveis a qualquer momento a partir do ledger sem perda de proveniência.
 
 ## Componentes principais
 
 | Componente | Responsabilidade |
 |---|---|
-| **Ledger** (`src/icogne/ledger.py`) | Armazena documentos, versões imutáveis, chunks, recibos, conflitos e entradas de cache em SQLite WAL. |
+| **Ledger** (`src/icogne/ledger.py`) | Armazena documentos, versões imutáveis, chunks, recibos, conflitos e entradas de cache em SQLite WAL ou PostgreSQL. |
 | **Ingestão** (`src/icogne/ingest.py`) | Faz parse de texto e Markdown, remove Unicode invisível, detecta instruções suspeitas e cria chunks hierárquicos com sobreposição configurável. |
 | **Recuperação** (`src/icogne/retrieval.py`) | Aplica filtros temporais (`as_of`) e de papel de acesso (RBAC fail-closed) antes da pontuação lexical determinística. |
 | **Geração** (`src/icogne/retrieval.py`) | Gerador determinístico local que emite claims estruturadas com citações literais. |

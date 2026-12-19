@@ -10,13 +10,13 @@ Cada chunk é endereçado por conteúdo usando SHA-256 de documento, versão, po
 
 ## Parsing e chunking hierárquico
 
-O parser normaliza texto, Markdown e código por trás de uma interface simples. O chunker cria unidades menores para busca e preserva metadados como seção, posição, origem e papéis de acesso. O tamanho e a sobreposição são configuráveis porque não existe um tamanho universalmente correto para todos os corpora.
+O parser lê arquivos de texto e Markdown por trás de uma interface simples. O chunker cria unidades menores para busca e preserva metadados como seção, posição, origem e papéis de acesso. O tamanho e a sobreposição são configuráveis porque não existe um tamanho universalmente correto para todos os corpora.
 
 Chunks pai-filho permitem buscar uma unidade precisa e expandir o contexto para a seção maior quando a geração precisa de mais informação. Essa expansão deve ocorrer depois do filtro de autorização, nunca antes.
 
 ## Recuperação lexical e híbrida
 
-A implementação local usa pontuação lexical determinística e fusão por Reciprocal Rank Fusion (RRF). Em uma implantação maior, a mesma interface pode combinar um vetor denso com BM25 no Qdrant ou em outro mecanismo de busca.
+A implementação local usa pontuação lexical determinística (TF-IDF) combinada com similaridade de cosseno de termos. Ela não usa busca vetorial nem fusão por Reciprocal Rank Fusion (RRF) no momento. Em uma implantação maior, a mesma interface pode combinar um vetor denso com BM25 no Qdrant ou em outro mecanismo de busca.
 
 O RRF é preferível a somar scores brutos de fontes diferentes, pois scores densos e esparsos não compartilham necessariamente a mesma escala. O benchmark deve medir recall@k, MRR e nDCG no corpus real antes de fixar pesos ou limiares.
 

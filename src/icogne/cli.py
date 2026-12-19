@@ -22,7 +22,9 @@ def main() -> int:
     sub.add_parser("demo")
     gaps = sub.add_parser("gaps"); gaps.add_argument("--doc-id", help="Verificar gaps de um documento específico")
     bench = sub.add_parser("bench"); bench.add_argument("--questions", help="Arquivo JSON com perguntas para benchmark"); bench.add_argument("--roles", nargs="*", default=[])
-    args = p.parse_args(); settings = Settings.from_env(); ledger = Ledger(settings.ledger_path)
+    args = p.parse_args()
+    settings = Settings.from_env()
+    ledger = Ledger(settings.ledger_path, database_url=settings.database_url)
     if args.cmd == "ingest":
         path = Path(args.path); parsed = parse_file(path); doc_id = args.doc_id or path.stem; pieces = chunk_text(parsed.text, settings.chunk_size, settings.chunk_overlap); version_seed = hashlib.sha256(parsed.text.encode()).hexdigest(); chunks = [{"chunk_id": chunk_id(doc_id, version_seed, s, text), "start": s, "end": e, "text": text, "section": parsed.title} for s,e,text,_ in pieces]; print(json.dumps({"doc_version": ledger.ingest(doc_id, str(path), parsed.text, chunks, title=parsed.title, roles=args.roles, quarantined=bool(parsed.quarantine_reasons)), "quarantine": parsed.quarantine_reasons}, indent=2)); return 0
     if args.cmd == "query":
@@ -48,7 +50,12 @@ def _gaps(ledger: Ledger, doc_id: str | None = None) -> dict[str, Any]:
 
     gaps: list[dict[str, Any]] = []
     for did, chunks in docs.items():
-        versions = ledger.db.execute("SELECT doc_version, valid_from, valid_to FROM versions WHERE doc_id=? ORDER BY valid_from DESC", (did,)).fetchall()
+        versions = ledger._execute(
+            "SELECT doc_version, valid_from, valid_to FROM versions WHERE doc_id=? ORDER BY valid_from DESC",
+            (did,), fetch="all",
+        )
+        if ledger.use_postgres:
+            versions = [dict(v) for v in versions]
         latest = versions[0] if versions else None
         gap_info = {
             "doc_id": did,
