@@ -1,0 +1,8 @@
+services:
+  icogne:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      ICOGNE_LEDGER_PATH: /app/data/ledger.db
+    volumes:
+      - ./data:/app/data
