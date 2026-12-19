@@ -39,8 +39,22 @@ A API fica exposta na porta `8000`. O ledger é persistido no volume `./data`.
 | `ICOGNE_CHUNK_OVERLAP` | `50` | Sobreposição entre chunks |
 | `ICOGNE_MIN_SCORE` | `0.05` | Pontuação mínima para recuperação |
 | `ICOGNE_CONFLICT_POLICY` | `warn` | Política de conflitos (`warn` ou `quarantine`) |
+| `ICOGNE_API_KEY` | `icogne-dev-key` | Chave de autenticação para endpoints da API |
 
 Perfis prontos estão em `profiles/local.env` e `profiles/demo.env`.
+
+## Autenticação na API
+
+Os endpoints `/v1/ingest`, `/v1/query` e `/v1/receipts/{id}` exigem autenticação via header:
+
+```bash
+curl -H 'Authorization: Bearer <ICOGNE_API_KEY>' \
+  -X POST http://127.0.0.1:8000/v1/query \
+  -H 'Content-Type: application/json' \
+  -d '{"question": "...", "roles": ["public"]}'
+```
+
+O endpoint `/v1/health` é público e não requer autenticação.
 
 ## Checklist operacional
 
