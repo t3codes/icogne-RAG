@@ -1,3 +1,50 @@
-# Operations
+# Operações
 
-Run `icogne demo` for a smoke test. Keep `data/` on persistent storage and back up the SQLite file while respecting WAL files. Run `make check` before releases. The API is optional and local by default.
+## Execução local
+
+```bash
+# Instalar dependências
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev,api]"
+
+# Executar demonstração integrada
+icogne demo
+
+# Verificar qualidade antes de releases
+make check
+```
+
+## Via Docker
+
+```bash
+docker-compose up --build
+```
+
+A API fica exposta na porta `8000`. O ledger é persistido no volume `./data`.
+
+## Banco de dados
+
+- O ledger é um arquivo SQLite em modo WAL (`data/ledger.db` por padrão).
+- Mantenha `data/` em armazenamento persistente.
+- Faça backup do arquivo SQLite respeitando os arquivos WAL (`-shm`, `-wal`).
+- O caminho do ledger pode ser alterado pela variável `ICOGNE_LEDGER_PATH`.
+
+## Variáveis de ambiente
+
+| Variável | Padrão | Descrição |
+|---|---|---|
+| `ICOGNE_LEDGER_PATH` | `data/ledger.db` | Caminho do banco SQLite |
+| `ICOGNE_CHUNK_SIZE` | `500` | Tamanho dos chunks |
+| `ICOGNE_CHUNK_OVERLAP` | `50` | Sobreposição entre chunks |
+| `ICOGNE_MIN_SCORE` | `0.05` | Pontuação mínima para recuperação |
+| `ICOGNE_CONFLICT_POLICY` | `warn` | Política de conflitos (`warn` ou `quarantine`) |
+
+Perfis prontos estão em `profiles/local.env` e `profiles/demo.env`.
+
+## Checklist operacional
+
+- [ ] `make check` passa (ruff, mypy, pytest).
+- [ ] `icogne demo` executa sem rede ou GPU.
+- [ ] Backups do ledger são feitos periodicamente.
+- [ ] Arquivos `.env` e segredos não estão versionados.

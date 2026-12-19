@@ -8,4 +8,8 @@ test:
 bench:
 	python -m icogne.cli bench
 up:
-	uvicorn icogne.api:create_app --factory --reload
+	PYTHONPATH=src python -m uvicorn icogne.api:create_app \
+  --factory \
+  --host 127.0.0.1 \
+  --port 8000 \
+  --reload

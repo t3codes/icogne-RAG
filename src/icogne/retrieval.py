@@ -37,11 +37,11 @@ class Retriever:
 
 class FakeGenerator:
     def answer(self, question: str, hits: list[Hit]) -> dict[str, Any]:
-        if not hits: return {"text": "I do not have enough evidence to answer this question.", "claims": [], "abstained": True}
+        if not hits: return {"text": "Não tenho evidências suficientes para responder a esta pergunta.", "claims": [], "abstained": True}
         claims: list[dict[str, Any]] = []
         for hit in hits[:2]:
-            quote = hit.text.strip().replace("\n", " ")[:200]
-            if quote: claims.append({"text": quote, "status": "supported", "evidence": [{"chunk_id": hit.chunk_id, "quote": quote}]})
+            quote = hit.text.strip()[:200]
+            if quote: claims.append({"text": quote, "status": "suportado", "evidence": [{"chunk_id": hit.chunk_id, "quote": quote}]})
         return {"text": " ".join(str(c["text"]) for c in claims), "claims": claims, "abstained": not claims}
 
 class Agent:

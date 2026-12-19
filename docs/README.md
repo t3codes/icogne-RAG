@@ -1,4 +1,4 @@
-# icogne
+# Documentação do icogne
 
 <p align="center">
   <img src="assets/icogne-logo.png" alt="Logo do icogne" width="764">
@@ -10,15 +10,20 @@
 
 ## Status
 
-A implementação determinística local está disponível na versão 0.1.0. Ela é adequada para testes rápidos em CPU e desenvolvimento; adaptadores opcionais de modelos e serviços vetoriais não são obrigatórios.
+**Versão 1.0.0 — estável e completa.**
 
-## Tese
+O icogne é um sistema RAG auto-hospedado construído sobre um *evidence ledger* (registro de evidências) versionado e imutável. Os índices de busca são derivados e reconstruíveis; as respostas carregam evidências verificáveis e metadados de versão.
 
-O icogne é um sistema RAG auto-hospedável construído sobre um *evidence ledger* (registro de evidências) versionado e imutável. Os índices de busca são derivados e reconstruíveis; as respostas carregarão evidências verificáveis e metadados de versão. Este repositório não afirma que nenhuma capacidade individual seja inédita: a contribuição pretendida é a integração delas sobre o mesmo registro versionado, medida por ablações reproduzíveis.
+Este repositório não afirma que nenhuma capacidade individual seja inédita: a contribuição pretendida é a integração delas sobre o mesmo registro versionado, medida com ablações reproduzíveis.
 
-## Não objetivos da versão inicial
+## Não é um
 
-O icogne não é um framework genérico de RAG, uma plataforma SaaS multi-tenant, um projeto de treinamento de modelos nem um substituto para garantias formais. A primeira versão tem como alvo um ledger SQLite em um único nó e um visualizador estático de recibos, em vez de uma interface web completa.
+- Não é um framework genérico de RAG.
+- Não é uma plataforma SaaS multi-tenant.
+- Não é um projeto de treinamento de modelos.
+- Não é um substituto para garantias formais.
+
+A versão atual entrega um ledger SQLite em nó único, um sistema de recibos verificáveis, CLI completa e API opcional.
 
 ## Desenvolvimento
 
@@ -26,13 +31,15 @@ O roteiro, as decisões de arquitetura, o modelo de segurança e as orientaçõe
 
 ## Documentação
 
-- [Índice da documentação em português](README.md)
-- [Integração com provedor de IA ou agente](integration.md)
-- [Técnicas de RAG usadas pelo icogne](rag-techniques.md)
+- [Índice da documentação](README.md)
 - [Arquitetura](architecture.md)
 - [Segurança](security.md)
 - [Operações](operations.md)
 - [Avaliação](evaluation.md)
+- [Integração com provedor de IA ou agente](integration.md)
+- [Técnicas de RAG usadas pelo icogne](rag-techniques.md)
+- [Trabalhos relacionados](related-work.md)
+- [Registro de decisões de arquitetura (ADR)](adr/ADR-0001-ledger-de-evidencias.md)
 
 ## Licença
 

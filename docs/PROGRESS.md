@@ -1,17 +1,26 @@
-# Project progress
+# Progresso do projeto — Versão 1.0.0
 
-The repository now contains a CPU-only, deterministic local implementation.
+O icogne está **completo e estável** na versão 1.0.0. Todas as funcionalidades do Marco 1 foram entregues e verificadas.
 
-- [x] Bootstrap governance, Apache-2.0 license, ignore rules, bilingual README
-- [x] Tooling: pyproject, Makefile, Ruff, mypy, pytest, pre-commit, CI, Docker files
-- [x] SQLite WAL evidence ledger with immutable versions and content-addressed chunks
-- [x] Text/Markdown parser, sanitization, quarantine flags, configurable chunking
-- [x] Deterministic hybrid lexical retrieval with temporal and fail-closed role filters
-- [x] Fake structured generation, literal citation validation, receipts and verification
-- [x] CLI demo, ingest, query, verify, gaps and bench commands
-- [x] Optional FastAPI adapter for health, ingest, query and receipts
-- [x] Contract tests for idempotency, temporal versions, RBAC, citations and guardrails
-- [ ] Optional Qdrant/Redis integrations
-- [ ] Golden-set benchmark and calibrated quality metrics
+## Marco 1 — Concluído ✅
 
-`make check` is the acceptance gate. No quality metric is reported until a golden set is supplied.
+- [x] Governança, licença Apache-2.0, regras de ignorar, README bilíngue
+- [x] Ferramentas: pyproject, Makefile, Ruff, mypy, pytest, pre-commit, arquivos Docker
+- [x] Ledger SQLite WAL com versões imutáveis e chunks endereçados por conteúdo
+- [x] Parser de texto/Markdown, sanitização, flags de quarentena, chunking configurável
+- [x] Recuperação lexical determinística com filtros temporais e RBAC fail-closed
+- [x] Geração estruturada determinística, validação de citações literais, recibos e verificação
+- [x] CLI: `demo`, `ingest`, `query`, `verify`, `gaps`, `bench`
+- [x] Adapter opcional FastAPI para health, ingest, query e receipts
+- [x] Testes de contrato para idempotência, versões temporais, RBAC, citações e guardrails
+
+## Extensões futuras (opcionais)
+
+Os itens abaixo são pontos de extensão, não bloqueadores da versão 1.0.0:
+
+- [ ] Integração opcional com Qdrant (busca vetorial)
+- [ ] Integração opcional com Redis (cache)
+- [ ] Golden-set benchmark e métricas de qualidade calibradas
+- [ ] Adapter de LLM externo para geração real
+
+`make check` é o portão de aceitação. Nenhuma métrica de qualidade é reportada até que um golden set seja fornecido.

@@ -1,15 +1,15 @@
-# Contributing to icogne
+# Contribuindo com o icogne
 
-Thank you for contributing. Technical documentation and source code use English; the project also maintains a Brazilian Portuguese README.
+Obrigado por contribuir. A documentação técnica e o código-fonte usam português do Brasil; o projeto também mantém um README em inglês.
 
-## Before opening a change
+## Antes de abrir uma alteração
 
-Read the roadmap and relevant architectural decision records under `docs/`. Keep changes scoped to one step when possible, add tests for behavior, and document non-trivial decisions in an ADR.
+Leia o roteiro e os registros de decisões de arquitetura (ADRs) em `docs/`. Mantenha as alterações com escopo limitado a uma etapa sempre que possível, adicione testes para o comportamento e documente decisões não triviais em um ADR.
 
-## Development rules
+## Regras de desenvolvimento
 
-Use Python 3.11 or newer. Run `make check` before committing when the tooling is available. Do not commit `.env` files, credentials, models, local data, generated secrets, or files larger than 5 MB. Integration tests that require external services must be marked separately from unit tests.
+Use Python 3.11 ou superior. Rode `make check` antes de commitar quando as ferramentas estiverem disponíveis. Não commite arquivos `.env`, credenciais, modelos, dados locais, segredos gerados nem arquivos maiores que 5 MB. Testes de integração que exigem serviços externos devem ser marcados separadamente dos testes unitários.
 
-## Commits and pull requests
+## Commits e pull requests
 
-Use Conventional Commits in English, for example `feat(ledger): add immutable evidence records`. Include the roadmap step in the commit body. Pull requests should explain the change, tests run, risks, and any follow-up work. Never rewrite published history or use force-pushes.
+Use Commits Convencionais em português, por exemplo `feat(ledger): adiciona registros de evidências imutáveis`. Inclua a etapa do roteiro no corpo do commit. Pull requests devem explicar a alteração, testes executados, riscos e qualquer trabalho de acompanhamento. Nunca reescreva o histórico publicado nem use force-pushes.

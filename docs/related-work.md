@@ -1,3 +1,5 @@
-# Related work
+# Trabalhos relacionados
 
-icogne integrates known ideas rather than claiming novelty. Verifiable RAG systems address citation checks; VersionRAG and temporal-RAG address time-aware retrieval; ConflictRAG addresses contradictory evidence; permission-aware caches address access scope; conformal and abstaining RAG work addresses selective answering. icogne combines these concerns around one local evidence ledger.
+O icogne integra ideias conhecidas em vez de reivindicar novidade isolada. Sistemas RAG verificáveis abordam a checagem de citações; VersionRAG e RAG temporal abordam recuperação consciente do tempo; ConflictRAG aborda evidências contraditórias; caches conscientes de permissão abordam o escopo de acesso; RAG conformal e com abstenção abordam resposta seletiva.
+
+O icogne combina essas preocupações em torno de um único ledger local de evidências, com versão, recibos verificáveis e controle de acesso fail-closed.
